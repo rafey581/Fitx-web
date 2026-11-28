@@ -6,6 +6,11 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 
+type CubeUserData = {
+  speed: THREE.Vector3;
+  rotateSpeed: number;
+};
+
 export function Background3D() {
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -69,14 +74,15 @@ export function Background3D() {
         (Math.random() - 0.5) * 30,
         (Math.random() - 0.5) * 30
       );
-      (cube as any).userData = {
-        speed: {
-          x: (Math.random() - 0.5) * 0.01,
-          y: (Math.random() - 0.5) * 0.01,
-          z: (Math.random() - 0.5) * 0.01,
-        },
+      const data: CubeUserData = {
+        speed: new THREE.Vector3(
+          (Math.random() - 0.5) * 0.01,
+          (Math.random() - 0.5) * 0.01,
+          (Math.random() - 0.5) * 0.01,
+        ),
         rotateSpeed: Math.random() * 0.01 + 0.005,
       };
+      cube.userData = data;
       scene.add(cube);
       cubes.push(cube);
     }
@@ -125,11 +131,10 @@ export function Background3D() {
       const elapsed = Date.now() * 0.001;
 
       cubes.forEach((cube) => {
-        cube.rotation.x += (cube as any).userData.rotateSpeed;
-        cube.rotation.y += (cube as any).userData.rotateSpeed;
-        cube.position.x += (cube as any).userData.speed.x;
-        cube.position.y += (cube as any).userData.speed.y;
-        cube.position.z += (cube as any).userData.speed.z;
+        const data = cube.userData as CubeUserData;
+        cube.rotation.x += data.rotateSpeed;
+        cube.rotation.y += data.rotateSpeed;
+        cube.position.add(data.speed);
 
         if (cube.position.x > 15) cube.position.x = -15;
         if (cube.position.y > 15) cube.position.y = -15;

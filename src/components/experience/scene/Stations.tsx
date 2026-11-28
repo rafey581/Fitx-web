@@ -19,8 +19,8 @@ export function Programs({ services }: { services: FilmContent["services"] }) {
         <PhotoPanel
           key={s.title}
           url={s.image}
-          width={3.2}
-          height={4}
+          width={4}
+          height={4.6}
           position={[x, 0, z0 + step * k]}
           rotation={[0, -0.32, 0]}
           revealNear={8.5}
@@ -35,7 +35,7 @@ export function Programs({ services }: { services: FilmContent["services"] }) {
 /** Chapter 4 — a black monolith per coach with their portrait set into it. */
 export function Coaches({ coaches }: { coaches: FilmContent["coaches"] }) {
   const { z, xs } = WORLD.coaches;
-  const slabHeight = 5.6;
+  const slabHeight = 6.4;
   return (
     <group>
       {coaches.slice(0, FILM_COACHES).map((c, k) => {
@@ -43,15 +43,15 @@ export function Coaches({ coaches }: { coaches: FilmContent["coaches"] }) {
         return (
           <group key={c.name + k} position={[x, 0, z]}>
             <mesh position={[0, WORLD.floorY + slabHeight / 2, -0.2]}>
-              <boxGeometry args={[3, slabHeight, 0.3]} />
+              <boxGeometry args={[3.8, slabHeight, 0.3]} />
               <meshStandardMaterial color="#0e0e12" metalness={0.85} roughness={0.35} />
               <Edges color="#ff5a12" threshold={15} />
             </mesh>
             <PhotoPanel
               url={c.image}
-              width={2.5}
-              height={3.6}
-              position={[0, 0.7, 0]}
+              width={3.2}
+              height={4.6}
+              position={[0, 0.9, 0]}
               revealNear={9.5}
               revealFar={16}
             />

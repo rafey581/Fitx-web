@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
 import { useRef, useEffect } from "react";
@@ -12,9 +11,7 @@ interface Immersive3DProps {
   children: React.ReactNode;
 }
 
-export function Immersive3D({ className, children }: Immersive3DProps) {
-  const sceneRef = useRef<THREE.Scene>(null);
-  const cameraRef = useRef<THREE.PerspectiveCamera>(null);
+export function Immersive3D({ children }: Immersive3DProps) {
   const rendererRef = useRef<THREE.WebGLRenderer>(null);
 
   useEffect(() => {
