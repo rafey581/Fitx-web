@@ -43,7 +43,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const entries: MetadataRoute.Sitemap = [];
 
   for (const page of pages) {
-    if (page.noindex) continue;
+    if (page.noindex || page.slug === "plans") continue;
     entries.push({
       url: absoluteUrl(page.isHome ? "/" : `/${page.slug}`),
       lastModified: page.updatedAt,

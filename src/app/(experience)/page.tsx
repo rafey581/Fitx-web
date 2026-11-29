@@ -10,7 +10,7 @@ export const metadata: Metadata = seoMetadata("/");
 
 /**
  * Home: a single scroll-driven 3D film (origin → forge → programs → studio →
- * coaches → plans → join). Copy comes from the CMS via `getFilmContent`.
+ * coaches → client reviews → join). Copy comes from the CMS via `getFilmContent`.
  */
 export default async function HomePage() {
   const content = await getFilmContent();

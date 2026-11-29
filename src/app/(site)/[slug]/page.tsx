@@ -20,6 +20,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
+  if (slug === "plans") notFound();
   const data = await getPublicPageBySlug(slug);
   if (!data) return {};
 
@@ -65,6 +66,7 @@ export default async function PublicPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
+  if (slug === "plans") notFound();
   const data = await getPublicPageBySlug(slug);
   if (!data) notFound();
 

@@ -50,10 +50,6 @@ export const pageSeo: Record<string, PageSeo> = {
     description:
       "Read Google reviews from FITX members in Sahiwal about the coaches, the clean studio and their weight-loss and strength results.",
   },
-  "/plans": {
-    title: "Gym Fees in Sahiwal – FITX Membership Plans & Prices",
-    description: `FITX fees: Group sessions ${fmt(fees[0].monthly)}/month and One-to-One coaching ${fmt(fees[1].monthly)}/month, with 10% off 3-month packages. Body-composition tracking included.`,
-  },
   "/timetable": {
     title: "FITX Gym Timings Sahiwal – Male, Female & Family Hour",
     description:
@@ -156,7 +152,7 @@ export function gymJsonLd(base: string, social: { facebook?: string; instagram?:
       description: fee.summary,
       price: fee.monthly,
       priceCurrency: "PKR",
-      url: absolute(base, "/plans"),
+      url: absolute(base, "/contact"),
     })),
     sameAs: [social.facebook || studio.social.facebook, social.instagram || studio.social.instagram],
   };

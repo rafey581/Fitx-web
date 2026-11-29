@@ -181,7 +181,7 @@ export function Hud({
 }
 
 /** Full-screen menu: every page of the site plus quick contact. */
-export function Menu({ content, onJump }: { content: FilmContent; onJump: (i: number) => void }) {
+export function Menu({ content }: { content: FilmContent }) {
   const open = useFilmUi((s) => s.menuOpen);
   const setOpen = useFilmUi((s) => s.setMenuOpen);
   const close = useRef<HTMLButtonElement>(null);
@@ -202,28 +202,10 @@ export function Menu({ content, onJump }: { content: FilmContent; onJump: (i: nu
           Close
         </button>
       </div>
-      <div className="grid gap-10 px-5 pb-10 sm:px-10 md:grid-cols-[1fr_auto]">
-        <ol className="space-y-1">
-          {CHAPTERS.map((c, i) => (
-            <li key={c.id}>
-              <button
-                type="button"
-                className="film-menu-link"
-                onClick={() => {
-                  setOpen(false);
-                  // Jump after the scroller is re-enabled (its restart resets motion).
-                  window.setTimeout(() => onJump(i), 80);
-                }}
-              >
-                <span className="film-mono mr-4 align-middle text-[11px] text-accent">{pad(i)}</span>
-                {c.label}
-              </button>
-            </li>
-          ))}
-        </ol>
-        <div className="space-y-6 text-[15px] text-white/80 md:w-72">
+      <div className="grid gap-10 px-5 pb-10 sm:px-10 md:grid-cols-[minmax(0,1fr)_20rem]">
+        <div className="space-y-6 text-[15px] text-white/80">
           <p className="footer-label">Pages</p>
-          <ul className="-mt-3 grid grid-cols-2 gap-x-6 gap-y-2 md:grid-cols-1">
+          <ul className="-mt-3 grid grid-cols-2 gap-x-6 gap-y-2 sm:grid-cols-3 md:grid-cols-2 lg:grid-cols-3">
             {content.nav.map((n) => (
               <li key={n.href}>
                 <Link href={n.href} className="footer-link">
@@ -235,20 +217,24 @@ export function Menu({ content, onJump }: { content: FilmContent; onJump: (i: nu
               </li>
             ))}
           </ul>
-          <div className="space-y-2 border-t border-white/15 pt-6">
-            <p className="footer-label">Visit</p>
-            <p>{content.address}</p>
-            <p>
-              {content.phone.split(/[/·,|]/).map((n) => n.trim()).filter(Boolean).map((n) => (
-              <a key={n} href={`tel:+${n.replace(/\D/g, "").replace(/^0/, "92")}`} className="footer-link mr-4">
-                {n}
-              </a>
-            ))}
-            </p>
-            <a href={`mailto:${content.email}`} className="footer-link">
-              {content.email}
-            </a>
-          </div>
+        </div>
+        <div className="space-y-2 border-t border-white/15 pt-6 text-[15px] text-white/80 md:border-t-0 md:pt-0">
+          <p className="footer-label">Visit</p>
+          <p>{content.address}</p>
+          <p>
+            {content.phone
+              .split(/[/·,|]/)
+              .map((n) => n.trim())
+              .filter(Boolean)
+              .map((n) => (
+                <a key={n} href={`tel:+${n.replace(/\D/g, "").replace(/^0/, "92")}`} className="footer-link mr-4">
+                  {n}
+                </a>
+              ))}
+          </p>
+          <a href={`mailto:${content.email}`} className="footer-link">
+            {content.email}
+          </a>
         </div>
       </div>
     </div>

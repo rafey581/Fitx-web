@@ -16,7 +16,6 @@ export const WORLD = {
   coaches: { z: -262, xs: [-15, -5, 5, 15] },
   floorY: -2.2,
   progress: new THREE.Vector3(2.7, 0.5, -300),
-  plans: { z: -332, xs: [-3.4, 0, 3.4], pair: [-2.2, 2.2] },
   finale: new THREE.Vector3(0, 0.9, -376),
 };
 
@@ -93,10 +92,10 @@ const buildKeys = (mobile: boolean): Key[] => [
   { t: 5.35, pos: [0.4, 0.7, -292], look: [2.2, 0.5, -300] },
   { t: 5.7, pos: [0.5, 0.6, -294], look: [2.3, 0.5, -300] },
   { t: 5.98, pos: [0, 2.4, -306], look: [0, 0.2, -332] },
-  // 6 · Fees — rise over the pillars.
-  { t: 6.3, pos: [0, 2.8, -317], look: [0, 0, -332] },
-  { t: 6.65, pos: [0, 1.1, -322.5], look: [0, 0.4, -332] },
-  { t: 6.98, pos: [0, 4.2, -340], look: [0, 1, -370] },
+  // 6 · Client reviews — hold while the quotes play, then rise to the finale.
+  { t: 6.3, pos: [0, 0.6, -326], look: [0, 0.3, -334] },
+  { t: 6.65, pos: [0, 0.5, -328], look: [0, 0.3, -334] },
+  { t: 6.98, pos: [0, 1.8, -340], look: [0, 0.6, -370] },
   // 7 · Join — settle in front of the final emblem.
   { t: 7.45, pos: [0, 1.0, -358], look: [0, -0.4, -376] },
   { t: 8, pos: [0, 0.6, -364], look: [0, -1.2, -376] },

@@ -90,8 +90,8 @@ export function LandingView({ page }: { page: LandingPage }) {
                 </div>
               ))}
             </div>
-            <Link href="/plans" className="film-link mt-6">
-              All plans
+            <Link href="/contact" className="film-link mt-6">
+              Enquire about plans
             </Link>
           </section>
         ) : null}

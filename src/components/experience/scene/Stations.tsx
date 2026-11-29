@@ -62,59 +62,6 @@ export function Coaches({ coaches }: { coaches: FilmContent["coaches"] }) {
   );
 }
 
-/** Chapter 5 — three pillars, one per plan; the highlighted plan glows. */
-export function Plans({ plans }: { plans: FilmContent["plans"] }) {
-  const { z } = WORLD.plans;
-  const shown = plans.slice(0, 3);
-  const xs = shown.length === 2 ? WORLD.plans.pair : WORLD.plans.xs;
-  const heights = shown.length === 2 ? [3.0, 3.8] : [2.6, 3.8, 3.2];
-  const glow = useRef<THREE.MeshBasicMaterial[]>([]);
-
-  useFrame(({ clock }) => {
-    const rise = ramp(film.time, 5.85, 6.45);
-    glow.current.forEach((m, i) => {
-      if (!m) return;
-      m.opacity = (0.6 + Math.sin(clock.elapsedTime * 2 + i) * 0.25) * rise;
-    });
-  });
-
-  return (
-    <group>
-      {shown.map((p, k) => {
-        const h = heights[k] ?? 3;
-        return (
-          <group key={p.name + k} position={[xs[k], WORLD.floorY, z]}>
-            <mesh position={[0, h / 2, 0]}>
-              <boxGeometry args={[1.5, h, 1.5]} />
-              <meshStandardMaterial
-                color={p.highlighted ? "#1c0d06" : "#121216"}
-                metalness={0.9}
-                roughness={0.25}
-              />
-              <Edges color={p.highlighted ? "#ff6a1a" : "#8a8a96"} threshold={15} />
-            </mesh>
-            {/* Light cap on top of each pillar. */}
-            <mesh position={[0, h + 0.02, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-              <planeGeometry args={[1.5, 1.5]} />
-              <meshBasicMaterial
-                ref={(m) => {
-                  if (m) glow.current[k] = m;
-                }}
-                color={p.highlighted ? [3, 0.9, 0.15] : [1.2, 1.2, 1.3]}
-                transparent
-                toneMapped={false}
-              />
-            </mesh>
-            {p.highlighted ? (
-              <pointLight position={[0, h + 1.2, 0]} color="#ff5a12" intensity={18} distance={9} />
-            ) : null}
-          </group>
-        );
-      })}
-    </group>
-  );
-}
-
 /** Rotating beacon ring behind the final emblem. */
 export function FinaleHalo() {
   const ref = useRef<THREE.Group>(null);

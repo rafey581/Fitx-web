@@ -20,10 +20,10 @@
   --brand-background: #ffffff;
   --brand-foreground: #171717;
   --brand-muted: #5b5f6b;
-  --brand-font-heading:
-      var(--font-heading), ui-sans-serif, system-ui, sans-serif;
-  --brand-font-body: var(--font-body), ui-sans-serif, system-ui, sans-serif;
-  --brand-font-serif: var(--font-serif), ui-serif, Georgia, serif;
+  --brand-font-heading: "Times New Roman", Times, serif;
+  --brand-font-body: "Times New Roman", Times, serif;
+  --brand-font-serif: "Times New Roman", Times, serif;
+  --font-mono: "Times New Roman", Times, serif;
   --brand-radius: 0.5rem;
 
   /* Derived tones — follow --brand-accent automatically. */
@@ -1210,6 +1210,10 @@ html.lenis body {
   border-radius: 0.5rem;
   border: 1px solid rgb(255 255 255 / 0.14);
   box-shadow: 0 20px 40px -20px rgb(0 0 0 / 0.8);
+}
+
+.studio-photo.is-transformation {
+  aspect-ratio: 4 / 5;
 }
 
 @keyframes studio-scroll {

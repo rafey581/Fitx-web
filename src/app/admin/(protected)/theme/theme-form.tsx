@@ -12,9 +12,10 @@ import { FONT_OPTIONS, themeVarNames } from "@/lib/theme/tokens";
 const RADIUS_OPTIONS = ["0", "0.25rem", "0.5rem", "1rem"];
 
 const FONT_CSS_VAR: Record<string, string> = {
-  Montserrat: "var(--font-heading)",
-  Inter: "var(--font-body)",
-  "Playfair Display": "var(--font-serif)",
+  "Times New Roman": "Times New Roman,Times,serif",
+  Montserrat: "Times New Roman,Times,serif",
+  Inter: "Times New Roman,Times,serif",
+  "Playfair Display": "Times New Roman,Times,serif",
 };
 
 /**

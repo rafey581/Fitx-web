@@ -105,10 +105,10 @@ test("themeToCss: emits the default palette as :root custom properties", () => {
   assert.ok(css.endsWith("}"));
 });
 
-test("themeToCss: maps curated font names to the next/font variables", () => {
+test("themeToCss: maps curated font names to Times New Roman", () => {
   const css = themeToCss({ headingFont: "Montserrat", bodyFont: "Inter" });
-  assert.ok(css.includes("--brand-font-heading:var(--font-heading);"));
-  assert.ok(css.includes("--brand-font-body:var(--font-body);"));
+  assert.ok(css.includes("--brand-font-heading:Times New Roman,Times,serif;"));
+  assert.ok(css.includes("--brand-font-body:Times New Roman,Times,serif;"));
 });
 
 test("themeToCss: strips characters that could break out of a declaration", () => {

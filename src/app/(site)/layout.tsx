@@ -1,5 +1,3 @@
-import { JetBrains_Mono } from "next/font/google";
-
 import { MenuLocation } from "@/generated/prisma/enums";
 import { getMenuLinks, getSiteSettings } from "@/lib/site/settings";
 import { AIChatbot } from "@/components/chatbot/ai-chatbot";
@@ -9,13 +7,6 @@ import { WhatsAppButton } from "@/components/site/whatsapp-button";
 import { studio } from "@/lib/fitx/knowledge";
 import { env } from "@/lib/env";
 import { gymJsonLd, jsonLd } from "@/lib/fitx/seo";
-
-const monoFont = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
-  weight: ["400", "500"],
-  display: "swap",
-});
 
 /**
  * Inner pages share the home film's world: a dark 3D backdrop, HUD header and
@@ -34,19 +25,23 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       children: l.children.map((c) => ({ label: c.label, href: c.href })),
     })),
   ];
-  // Code-defined pages that the CMS menu doesn't know about.
+  // Pages that must appear even when the CMS menu doesn't include them.
   for (const extra of [
+    { label: "About", href: "/who-we-are" },
+    { label: "Client reviews", href: "/success-stories" },
     { label: "Transformations", href: "/transformations" },
     { label: "Blog", href: "/blog" },
   ]) {
-    if (!links.some((l) => l.href === extra.href)) links.push({ ...extra, children: [] });
+    const existing = links.find((l) => l.href === extra.href);
+    if (existing) existing.label = extra.label;
+    else links.push({ ...extra, children: [] });
   }
 
   // The studio as a local business, on every page (Google's map and knowledge panel).
   const structuredData = gymJsonLd(env.APP_URL, general);
 
   return (
-    <div className={`${monoFont.variable} film-root film-site w-full`}>
+    <div className="film-root film-site w-full">
       <FilmShell
         links={links}
         businessName={general.businessName}

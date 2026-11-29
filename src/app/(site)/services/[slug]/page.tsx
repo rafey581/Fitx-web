@@ -108,8 +108,8 @@ export default async function ServiceDetailPage({
             >
               {cta.label}
             </a>
-            <Link href="/plans" className="film-btn">
-              See plans
+            <Link href="/contact" className="film-btn">
+              Enquire
             </Link>
           </div>
         </div>

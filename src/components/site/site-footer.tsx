@@ -73,6 +73,26 @@ export async function SiteFooter() {
     ["Hours", general.openingHours],
   ].filter(([, value]) => value) as Array<[string, string]>;
 
+  const footerLinks = links.map((link) => ({ ...link }));
+  for (const extra of [
+    { label: "About", href: "/who-we-are" },
+    { label: "Client reviews", href: "/success-stories" },
+    { label: "Transformations", href: "/transformations" },
+    { label: "Blog", href: "/blog" },
+  ]) {
+    const existing = footerLinks.find((link) => link.href === extra.href);
+    if (existing) existing.label = extra.label;
+    else {
+      footerLinks.push({
+        id: extra.href,
+        label: extra.label,
+        href: extra.href,
+        newTab: false,
+        children: [],
+      });
+    }
+  }
+
   return (
     <footer className="film-footer relative mt-24 overflow-hidden">
       <div className="mx-auto w-full max-w-7xl px-5 pt-20 pb-10 sm:px-10">
@@ -103,12 +123,7 @@ export async function SiteFooter() {
           <nav aria-label="Footer">
             <p className="footer-label">Explore</p>
             <ul className="mt-3 space-y-2">
-              {[
-                ...links,
-                ...(links.some((l) => l.href === "/transformations")
-                  ? []
-                  : [{ id: "transformations", label: "Transformations", href: "/transformations", newTab: false, children: [] }]),
-              ].map((link) => (
+              {footerLinks.map((link) => (
                 <li key={link.id}>
                   <Link
                     href={link.href}

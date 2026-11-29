@@ -1,6 +1,8 @@
 import Link from "next/link";
 
 import { timings, tracking } from "@/lib/fitx/knowledge";
+import { googleReviews } from "@/lib/fitx/reviews";
+import { transformations } from "@/lib/fitx/transformations";
 
 import { FILM_COACHES, type FilmContent } from "./content";
 import { HeroSlides } from "./HeroSlides";
@@ -35,8 +37,29 @@ export const coachBeat = (k: number) => 0.165 + k * 0.22;
 export function Chapters({ content }: { content: FilmContent }) {
   const services = content.services.slice(0, 5);
   const coaches = content.coaches.slice(0, FILM_COACHES);
-  const plans = content.plans.slice(0, 3);
   const whatsapp = content.whatsapp.replace(/\D/g, "").replace(/^0(?=3)/, "92");
+  const reviews = [11, 12, 23, 24].map((i) => googleReviews[i]);
+
+  const transformationPhotos = [0, 4, 7, 12, 15, 23].map((i) => transformations[i].src);
+  const studioRows = [
+    content.gallery.slice(0, 9).map((src) => ({
+      src,
+      alt: "Inside the FITX studio",
+      transformation: false,
+    })),
+    [
+      ...transformationPhotos.map((src) => ({
+        src,
+        alt: "FITX client transformation",
+        transformation: true,
+      })),
+      ...content.gallery.slice(9, 12).map((src) => ({
+        src,
+        alt: "Inside the FITX studio",
+        transformation: false,
+      })),
+    ],
+  ];
 
   return (
     <div className="film-frames">
@@ -77,7 +100,7 @@ export function Chapters({ content }: { content: FilmContent }) {
           <Tag index={1}>The forge</Tag>
         </div>
         <div className="absolute inset-0 flex items-center justify-center">
-          {["Strength.", "Boxing.", "Yoga."].map((word, i) => (
+          {["Strength", "Boxing", "Yoga"].map((word, i) => (
             <h2
               key={word}
               data-sub={`${0.18 + i * 0.27},0.13`}
@@ -137,19 +160,19 @@ export function Chapters({ content }: { content: FilmContent }) {
           </p>
         </div>
         <div className="studio-strips" aria-label="Photos from the FITX studio">
-          {[content.gallery.slice(0, 9), content.gallery.slice(9)].map((row, r) => (
+          {studioRows.map((row, r) => (
             <div key={r} className="studio-row">
               {/* Each row is rendered twice so the loop is seamless. */}
               <div className={`studio-track ${r === 1 ? "is-reverse" : ""}`}>
-                {[...row, ...row].map((src, i) => (
+                {[...row, ...row].map((photo, i) => (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
-                    key={src + i}
-                    src={src}
-                    alt={i < row.length ? "Inside the FITX studio" : ""}
+                    key={photo.src + i}
+                    src={photo.src}
+                    alt={i < row.length ? photo.alt : ""}
                     aria-hidden={i < row.length ? undefined : true}
                     loading="lazy"
-                    className="studio-photo"
+                    className={`studio-photo ${photo.transformation ? "is-transformation" : ""}`}
                   />
                 ))}
               </div>
@@ -194,8 +217,8 @@ export function Chapters({ content }: { content: FilmContent }) {
         <div className="absolute left-5 top-28 sm:left-10">
           <Tag index={5}>Progress</Tag>
         </div>
-        <div className="absolute inset-x-5 bottom-24 max-w-xl sm:left-10 md:bottom-auto md:top-1/2 md:-translate-y-1/2">
-          <h2 className="film-display type-title">
+        <div className="absolute inset-x-5 bottom-16 max-w-2xl sm:bottom-20 sm:left-10 md:bottom-auto md:top-1/2 md:-translate-y-1/2">
+          <h2 className="film-display text-[clamp(2.5rem,5vw,4rem)]">
             <span className="block" data-scramble>
               Measured,
             </span>
@@ -203,69 +226,57 @@ export function Chapters({ content }: { content: FilmContent }) {
               not guessed
             </span>
           </h2>
-          <p className="mt-5 text-sm leading-relaxed text-white/70 md:text-base">
+          <p className="mt-5 text-base leading-relaxed text-white/85 sm:text-lg md:text-xl">
             Phone-based body-composition tracking with progress graphs. We review your trends weekly or about every
             10 days and adjust your plan.
           </p>
-          <ul className="film-mono mt-5 flex flex-wrap gap-2 text-[10px] text-white/70">
+          <ul className="film-mono mt-6 flex flex-wrap gap-2.5 text-xs text-accent sm:text-sm">
             {tracking.metrics.slice(0, 8).map((m) => (
-              <li key={m} className="rounded-full border border-white/15 px-3 py-1">
+              <li
+                key={m}
+                className="whitespace-nowrap rounded-full border border-accent/60 bg-accent/10 px-4 py-2 shadow-[0_0_18px_rgba(255,106,26,0.18)]"
+              >
                 {m}
               </li>
             ))}
           </ul>
-          <p className="mt-5 max-w-md text-[11px] leading-relaxed text-white/40">{tracking.disclaimer}</p>
+          <p className="mt-5 max-w-xl text-xs leading-relaxed text-white/60 sm:text-sm">{tracking.disclaimer}</p>
           <Link href="/transformations" className="film-link mt-6">
             See real transformations
           </Link>
         </div>
       </section>
 
-      {/* 06 · Plans */}
-      <section data-frame="6" className="film-frame" aria-label="Fees">
-        {/* One centred column so the cards fill the space under the heading instead
-            of hanging off the bottom edge with a void above them. */}
+      <section data-frame="6" className="film-frame" aria-label="Client reviews">
         <div className="absolute inset-x-4 top-20 bottom-20 flex flex-col justify-center gap-5 sm:inset-x-10 sm:gap-8 md:top-24 md:bottom-16">
           <div className="text-center">
             <div className="flex justify-center">
-              <Tag index={6}>Fees</Tag>
+              <Tag index={6}>Client reviews</Tag>
             </div>
             <h2 className="film-display mt-4 type-heading">
-              Two ways to train. <span className="text-accent">Save 10% on 3 months.</span>
+              Real members. <span className="text-accent">Real results.</span>
             </h2>
           </div>
-          <div
-            className={`mx-auto grid w-full gap-2.5 sm:gap-6 ${
-              plans.length === 2 ? "max-w-4xl sm:grid-cols-2" : "max-w-6xl sm:grid-cols-3"
-            }`}
-          >
-            {plans.map((p) => (
-              <Link
-                key={p.name}
-                href={p.href}
-                className={`film-glass group flex flex-col p-4 sm:p-6 ${p.highlighted ? "film-glass-hot" : ""}`}
+          <div className="mx-auto grid w-full max-w-6xl gap-2.5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
+            {reviews.map((review, i) => (
+              <figure
+                key={review.name}
+                className={`film-glass h-full flex-col p-4 sm:flex sm:p-6 ${i > 1 ? "hidden" : "flex"}`}
               >
-                <p className="film-mono flex justify-between gap-2 text-[10px] text-white/60">
-                  <span>{p.name}</span>
-                  {p.highlighted ? <span className="text-accent">Personal</span> : null}
-                </p>
-                <p className="film-display mt-2 text-2xl leading-none sm:mt-3 sm:text-3xl">{p.price}</p>
-                <p className="film-mono mt-1 text-[10px] text-white/50">{p.period}</p>
-                <ul
-                  className={`mt-3 gap-x-4 gap-y-1 text-[12px] text-white/70 sm:mt-4 sm:block sm:space-y-1.5 sm:text-sm ${
-                    plans.length <= 2 ? "grid grid-cols-2" : "hidden"
-                  } [@media(max-height:700px)]:hidden`}
-                >
-                  {p.features.map((f) => (
-                    <li key={f} className="flex gap-1.5">
-                      <span className="text-accent">+</span>
-                      {f}
-                    </li>
-                  ))}
-                </ul>
-                <span className="film-link mt-auto pt-3 text-[10px] sm:mt-6 sm:pt-0">Enquire</span>
-              </Link>
+                <span className="film-display text-3xl leading-none text-accent">“</span>
+                <blockquote className="mt-3 flex-1 whitespace-pre-line text-[12px] leading-relaxed text-white/75 sm:text-sm">
+                  {review.text}
+                </blockquote>
+                <figcaption className="film-mono mt-5 border-t border-white/10 pt-3 text-[10px] uppercase tracking-wide text-white/55">
+                  {review.name}
+                </figcaption>
+              </figure>
             ))}
+          </div>
+          <div className="text-center">
+            <Link href="/success-stories" className="film-link">
+              More client reviews
+            </Link>
           </div>
         </div>
       </section>

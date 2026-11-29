@@ -1,6 +1,6 @@
 /**
  * Plain, serialisable content for the 3D home film. The server page fills this
- * from the database (services, coaches, plans, settings) and falls back to the
+ * from the database (services, coaches, settings) and falls back to the
  * studio's launch copy, so the film never renders empty while the CMS is being
  * filled in.
  */
@@ -20,15 +20,6 @@ export type FilmCoach = {
   image: string;
 };
 
-export type FilmPlan = {
-  name: string;
-  price: string;
-  period: string;
-  features: string[];
-  highlighted: boolean;
-  href: string;
-};
-
 export type FilmContent = {
   businessName: string;
   address: string;
@@ -41,12 +32,11 @@ export type FilmContent = {
   instagram: string;
   services: FilmService[];
   coaches: FilmCoach[];
-  plans: FilmPlan[];
   gallery: string[];
   nav: { label: string; href: string }[];
 };
 
-import { coaches, fees, formatRs, studio, teamMember } from "@/lib/fitx/knowledge";
+import { coaches, studio, teamMember } from "@/lib/fitx/knowledge";
 
 const photo = (name: string) => `/images/fitx/3d/PHOTO-${name}.webp`;
 
@@ -189,23 +179,14 @@ export const defaultContent: FilmContent = {
     })),
     teamCoach,
   ].slice(0, FILM_COACHES),
-  plans: fees.map((f) => ({
-    name: f.name,
-    price: formatRs(f.monthly),
-    period: "per month",
-    features: f.features,
-    highlighted: f.highlighted,
-    href: "/contact",
-  })),
   gallery: galleryImages,
   nav: [
-    { label: "Who we are", href: "/who-we-are" },
+    { label: "About", href: "/who-we-are" },
     { label: "What we do", href: "/services" },
     { label: "Coaches", href: "/coaches" },
     { label: "Gallery", href: "/gallery" },
-    { label: "Success stories", href: "/success-stories" },
+    { label: "Client reviews", href: "/success-stories" },
     { label: "Transformations", href: "/transformations" },
-    { label: "Plans", href: "/plans" },
     { label: "Timetable", href: "/timetable" },
     { label: "Blog", href: "/blog" },
     { label: "Contact", href: "/contact" },
@@ -220,7 +201,7 @@ export const CHAPTERS = [
   { id: "studio", label: "Studio", vh: 73 },
   { id: "coaches", label: "Coaches", vh: 330 },
   { id: "progress", label: "Progress", vh: 220 },
-  { id: "plans", label: "Fees", vh: 200 },
+  { id: "reviews", label: "Client reviews", vh: 200 },
   { id: "join", label: "Join", vh: 170 },
 ] as const;
 

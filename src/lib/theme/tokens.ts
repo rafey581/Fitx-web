@@ -9,11 +9,11 @@
  * approximate until the client supplies brand files.
  */
 /**
- * Curated Google font families self-hosted via next/font at build time. The
- * admin can swap which family each role uses among these; adding a new family
- * requires a code change (documented assumption).
+ * Curated font options. Times New Roman is the site-wide family; legacy names
+ * remain available so saved theme settings keep validating.
  */
 export const FONT_OPTIONS = [
+  "Times New Roman",
   "Montserrat",
   "Inter",
   "Playfair Display",
@@ -36,10 +36,10 @@ export const defaultTheme = {
   /** Muted body text ("body grey"). */
   muted: "#5B5F6B",
 
-  /** Curated Google font families (self-hosted via next/font where possible). */
-  headingFont: "Montserrat",
-  bodyFont: "Inter",
-  serifFont: "Playfair Display",
+  /** Site-wide font family. */
+  headingFont: "Times New Roman",
+  bodyFont: "Times New Roman",
+  serifFont: "Times New Roman",
 
   /** Corner radius used by buttons and cards. */
   radius: "0.5rem",
@@ -65,14 +65,14 @@ export const themeVarNames = {
 } as const satisfies Record<keyof ThemeTokens, string>;
 
 /**
- * Map from curated font family names (what the admin stores) to the next/font
- * CSS variables actually registered on <html>. Bare family names are not
- * available at runtime because next/font self-hosts under hashed ids.
+ * Map saved font settings to the site-wide family so every theme uses
+ * "Times New Roman", Times, serif.
  */
 const FONT_CSS_VAR: Record<string, string> = {
-  Montserrat: "var(--font-heading)",
-  Inter: "var(--font-body)",
-  "Playfair Display": "var(--font-serif)",
+  "Times New Roman": "Times New Roman,Times,serif",
+  Montserrat: "Times New Roman,Times,serif",
+  Inter: "Times New Roman,Times,serif",
+  "Playfair Display": "Times New Roman,Times,serif",
 };
 
 /**

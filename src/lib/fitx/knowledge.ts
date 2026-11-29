@@ -508,7 +508,7 @@ Coach profiles (published by the studio; use them to suggest the right coach, e.
 ${coachProfiles}
 Owners (published by the studio; you may share these details; see /who-we-are):
 ${teamLines}
-Useful pages: fees /plans, timings /timetable, before & after results /transformations, gallery /gallery, contact & booking form /contact.
+Useful pages: fees & plans /contact, timings /timetable, before & after results /transformations, gallery /gallery, contact & booking form /contact.
 
 # Approved answers (use these facts; rephrase naturally)
 ${faqLines}

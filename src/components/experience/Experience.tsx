@@ -231,7 +231,7 @@ export function Experience({ content }: { content: FilmContent }) {
       </div>
 
       <Hud content={content} onJump={goTo} visible={introDone} />
-      <Menu content={content} onJump={goTo} />
+      <Menu content={content} />
       <Loader progress={progress} ready={loaded} onDone={() => setIntroDone(true)} />
     </div>
   );

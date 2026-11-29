@@ -15,22 +15,12 @@ import { teamMember } from "@/lib/fitx/knowledge";
 import { mediaUrl } from "@/lib/media-url";
 import { getSiteSettings } from "@/lib/site/settings";
 
-const strings = (value: unknown): string[] =>
-  Array.isArray(value) ? value.filter((v): v is string => typeof v === "string") : [];
-
-function formatPrice(price: unknown, currency: string): string {
-  if (price === null || price === undefined) return "On request";
-  const n = Number(price);
-  if (!Number.isFinite(n)) return "On request";
-  return `${currency} ${n.toLocaleString("en-US", { maximumFractionDigits: 0 })}`;
-}
-
 /**
  * Content for the 3D home film. Published CMS rows win; anything the owner has
  * not filled in yet falls back to the studio's launch copy and photos.
  */
 export async function getFilmContent(): Promise<FilmContent> {
-  const [settings, services, trainers, plans] = await Promise.all([
+  const [settings, services, trainers] = await Promise.all([
     getSiteSettings(),
     prisma.service.findMany({
       where: { isPublished: true },
@@ -43,11 +33,6 @@ export async function getFilmContent(): Promise<FilmContent> {
       orderBy: { sortOrder: "asc" },
       take: FILM_COACHES,
       include: { photo: { select: { path: true } } },
-    }),
-    prisma.plan.findMany({
-      where: { isPublished: true },
-      orderBy: { sortOrder: "asc" },
-      take: 3,
     }),
   ]);
 
@@ -82,16 +67,6 @@ export async function getFilmContent(): Promise<FilmContent> {
           image: rosterPhoto(t.slug) ?? (t.photo ? mediaUrl(t.photo) : coachPhoto(t.slug, i)),
         })).concat(trainers.length < FILM_COACHES ? [teamCoach] : []).slice(0, FILM_COACHES)
       : defaultContent.coaches,
-    plans: plans.length
-      ? plans.map((p) => ({
-          name: p.name,
-          price: formatPrice(p.price, p.currency),
-          period: p.billingPeriod ?? "",
-          features: strings(p.features),
-          highlighted: p.isHighlighted,
-          href: p.ctaUrl || "/contact",
-        }))
-      : defaultContent.plans,
     gallery: galleryImages,
   };
 }
