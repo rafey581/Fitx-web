@@ -132,7 +132,16 @@ export function Hud({
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/images/fitx/3d/logo-horizontal.png" alt="FITX" width={417} height={160} className="h-8 w-auto sm:h-9" />
         </button>
-        <p className="film-mono hidden text-[11px] text-white/60 md:block">
+        <nav aria-label="Pages" className="film-mono hidden items-center gap-4 text-[10px] uppercase tracking-[0.16em] text-white/55 lg:flex">
+          {content.nav
+            .filter((n) => n.href !== "/contact")
+            .map((n) => (
+              <Link key={n.href} href={n.href} className="whitespace-nowrap transition hover:text-accent">
+                {n.label}
+              </Link>
+            ))}
+        </nav>
+        <p className="film-mono hidden text-[11px] text-white/60 md:block lg:hidden">
           <span className="text-accent">{pad(chapter)}</span> — {CHAPTERS[chapter]?.label}
         </p>
         <div className="flex items-center gap-2">
@@ -202,23 +211,18 @@ export function Menu({ content }: { content: FilmContent }) {
           Close
         </button>
       </div>
-      <div className="grid gap-10 px-5 pb-10 sm:px-10 md:grid-cols-[minmax(0,1fr)_20rem]">
-        <div className="space-y-6 text-[15px] text-white/80">
-          <p className="footer-label">Pages</p>
-          <ul className="-mt-3 grid grid-cols-2 gap-x-6 gap-y-2 sm:grid-cols-3 md:grid-cols-2 lg:grid-cols-3">
-            {content.nav.map((n) => (
-              <li key={n.href}>
-                <Link href={n.href} className="footer-link">
-                  {n.label}
-                  <span aria-hidden="true" className="footer-link-arrow">
-                    →
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div className="space-y-2 border-t border-white/15 pt-6 text-[15px] text-white/80 md:border-t-0 md:pt-0">
+      <div className="grid gap-10 px-5 pb-10 sm:px-10 md:grid-cols-[1fr_auto]">
+        <ol className="space-y-1">
+          {content.nav.map((n, i) => (
+            <li key={n.href}>
+              <Link href={n.href} className="film-menu-link inline-block">
+                <span className="film-mono mr-4 align-middle text-[11px] text-accent">{pad(i)}</span>
+                {n.label}
+              </Link>
+            </li>
+          ))}
+        </ol>
+        <div className="space-y-2 border-t border-white/15 pt-6 text-[15px] text-white/80 md:w-72 md:border-t-0 md:pt-0">
           <p className="footer-label">Visit</p>
           <p>{content.address}</p>
           <p>

@@ -119,5 +119,15 @@ export const googleReviews: Review[] = [
   },
 ];
 
+/** A fresh random selection of reviews for each page render. */
+export function pickGoogleReviews(count = 4): Review[] {
+  const pool = [...googleReviews];
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  return pool.slice(0, count);
+}
+
 /** Profile picture for a review by name, if one was supplied. */
 export const reviewPhoto = (name: string) => googleReviews.find((r) => r.name === name)?.photo;

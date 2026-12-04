@@ -56,8 +56,9 @@ const T: Point[] = [
 /**
  * The X from the horizontal logo, traced in logo pixels (cap height 132px,
  * baseline y=205) and converted to cap-height units. It stays wider than F, I
- * and T exactly as in the artwork, and its bottom-right leg sits 0.18 below the
- * baseline. Two outlines: the main body and the separate upper-left shard.
+ * and T exactly as in the artwork. It is vertically centred at build time so
+ * the lower leg does not sit below FIT. Two outlines: the main body and the
+ * separate upper-left shard.
  */
 const X_BODY: Point[] = [
   [0.886, 0.356],
@@ -80,11 +81,16 @@ const X_SHARD: Point[] = [
   [0.348, 0.03],
 ];
 
-const GLYPHS: { width: number; outlines: Point[][] }[] = [
+const midY = (outlines: Point[][]) => {
+  const ys = outlines.flatMap((points) => points.map(([, y]) => y));
+  return (Math.min(...ys) + Math.max(...ys)) / 2;
+};
+
+const GLYPHS: { width: number; outlines: Point[][]; yOffset?: number }[] = [
   { width: 0.6, outlines: [F] },
   { width: STEM, outlines: [I] },
   { width: 0.6, outlines: [T] },
-  { width: 1.583, outlines: [X_BODY, X_SHARD] },
+  { width: 1.583, outlines: [X_BODY, X_SHARD], yOffset: -midY([X_BODY, X_SHARD]) },
 ];
 
 let cached: THREE.ExtrudeGeometry[][] | null = null;
@@ -95,12 +101,12 @@ function letterGeometries() {
   const total = GLYPHS.reduce((sum, g) => sum + g.width, 0) + GAP * (GLYPHS.length - 1);
   let cursor = -total / 2;
 
-  cached = GLYPHS.map(({ width, outlines }) => {
+  cached = GLYPHS.map(({ width, outlines, yOffset = 0 }) => {
     const shapes = outlines.map((points) => {
       const shape = new THREE.Shape();
       points.forEach(([x, y], i) => {
-        if (i === 0) shape.moveTo(x + cursor, y);
-        else shape.lineTo(x + cursor, y);
+        if (i === 0) shape.moveTo(x + cursor, y + yOffset);
+        else shape.lineTo(x + cursor, y + yOffset);
       });
       shape.closePath();
       return shape;

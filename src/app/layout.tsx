@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
+import { Montserrat } from "next/font/google";
 import { permanentRedirect, redirect } from "next/navigation";
 import Script from "next/script";
 
@@ -13,6 +14,12 @@ import { themeToCss } from "@/lib/theme/tokens";
 import { InstallPrompt } from "@/components/site/install-prompt";
 
 import "./globals.css";
+
+const loaderFont = Montserrat({
+  subsets: ["latin"],
+  variable: "--font-loader",
+  display: "swap",
+});
 
 /**
  * Site-wide SEO defaults. Copy lives in src/lib/fitx/seo.ts (local search
@@ -111,7 +118,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   }
 
   return (
-    <html lang="en" className="h-full">
+    <html lang="en" className={`${loaderFont.variable} h-full`}>
       <body className="flex min-h-full flex-col">
         <style dangerouslySetInnerHTML={{ __html: themeCss }} />
         {/* Owner-supplied analytics/pixel scripts (Settings → SEO, owner only). */}

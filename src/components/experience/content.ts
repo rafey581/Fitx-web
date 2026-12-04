@@ -20,6 +20,11 @@ export type FilmCoach = {
   image: string;
 };
 
+export type FilmStudioPhoto = {
+  src: string;
+  transformation: boolean;
+};
+
 export type FilmContent = {
   businessName: string;
   address: string;
@@ -32,11 +37,14 @@ export type FilmContent = {
   instagram: string;
   services: FilmService[];
   coaches: FilmCoach[];
-  gallery: string[];
+  studio: FilmStudioPhoto[];
+  reviews: Review[];
   nav: { label: string; href: string }[];
 };
 
 import { coaches, studio, teamMember } from "@/lib/fitx/knowledge";
+import { googleReviews, type Review } from "@/lib/fitx/reviews";
+import { transformations } from "@/lib/fitx/transformations";
 
 const photo = (name: string) => `/images/fitx/3d/PHOTO-${name}.webp`;
 
@@ -128,6 +136,16 @@ export const galleryImages = [
   PHOTOS.clientMonth,
 ];
 
+const STUDIO_TRANSFORMATION_INDEXES = [0, 4, 7, 12, 15, 23];
+
+export const studioPhotos: FilmStudioPhoto[] = [
+  ...galleryImages.map((src) => ({ src, transformation: false })),
+  ...STUDIO_TRANSFORMATION_INDEXES.map((i) => ({
+    src: transformations[i].src,
+    transformation: true,
+  })),
+];
+
 export const defaultContent: FilmContent = {
   businessName: "FITX Personal Fitness Training Studio",
   address: studio.address,
@@ -179,7 +197,8 @@ export const defaultContent: FilmContent = {
     })),
     teamCoach,
   ].slice(0, FILM_COACHES),
-  gallery: galleryImages,
+  studio: studioPhotos,
+  reviews: googleReviews.slice(0, 4),
   nav: [
     { label: "About", href: "/who-we-are" },
     { label: "What we do", href: "/services" },

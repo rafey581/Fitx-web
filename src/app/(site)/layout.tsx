@@ -1,4 +1,5 @@
 import { MenuLocation } from "@/generated/prisma/enums";
+import { defaultContent } from "@/components/experience/content";
 import { getMenuLinks, getSiteSettings } from "@/lib/site/settings";
 import { AIChatbot } from "@/components/chatbot/ai-chatbot";
 import { FilmShell, type ShellLink } from "@/components/site/film-shell";
@@ -26,12 +27,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
     })),
   ];
   // Pages that must appear even when the CMS menu doesn't include them.
-  for (const extra of [
-    { label: "About", href: "/who-we-are" },
-    { label: "Client reviews", href: "/success-stories" },
-    { label: "Transformations", href: "/transformations" },
-    { label: "Blog", href: "/blog" },
-  ]) {
+  for (const extra of defaultContent.nav) {
     const existing = links.find((l) => l.href === extra.href);
     if (existing) existing.label = extra.label;
     else links.push({ ...extra, children: [] });

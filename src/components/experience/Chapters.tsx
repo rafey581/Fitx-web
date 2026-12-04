@@ -1,8 +1,6 @@
 import Link from "next/link";
 
 import { timings, tracking } from "@/lib/fitx/knowledge";
-import { googleReviews } from "@/lib/fitx/reviews";
-import { transformations } from "@/lib/fitx/transformations";
 
 import { FILM_COACHES, type FilmContent } from "./content";
 import { HeroSlides } from "./HeroSlides";
@@ -38,27 +36,11 @@ export function Chapters({ content }: { content: FilmContent }) {
   const services = content.services.slice(0, 5);
   const coaches = content.coaches.slice(0, FILM_COACHES);
   const whatsapp = content.whatsapp.replace(/\D/g, "").replace(/^0(?=3)/, "92");
-  const reviews = [11, 12, 23, 24].map((i) => googleReviews[i]);
+  const reviews = content.reviews;
 
-  const transformationPhotos = [0, 4, 7, 12, 15, 23].map((i) => transformations[i].src);
   const studioRows = [
-    content.gallery.slice(0, 9).map((src) => ({
-      src,
-      alt: "Inside the FITX studio",
-      transformation: false,
-    })),
-    [
-      ...transformationPhotos.map((src) => ({
-        src,
-        alt: "FITX client transformation",
-        transformation: true,
-      })),
-      ...content.gallery.slice(9, 12).map((src) => ({
-        src,
-        alt: "Inside the FITX studio",
-        transformation: false,
-      })),
-    ],
+    content.studio.slice(0, Math.ceil(content.studio.length / 2)),
+    content.studio.slice(Math.ceil(content.studio.length / 2)),
   ];
 
   return (
@@ -72,13 +54,10 @@ export function Chapters({ content }: { content: FilmContent }) {
             <h1 className="film-display mt-5 type-hero">
               <span className="sr-only">FITX – personal training gym in Sahiwal: </span>
               <span className="block" data-scramble>
-                The most
+                The Most Premium
               </span>
               <span className="block text-accent" data-scramble>
-                premium
-              </span>
-              <span className="block" data-scramble>
-                training
+                Training Center
               </span>
             </h1>
           </div>
@@ -169,7 +148,13 @@ export function Chapters({ content }: { content: FilmContent }) {
                   <img
                     key={photo.src + i}
                     src={photo.src}
-                    alt={i < row.length ? photo.alt : ""}
+                    alt={
+                      i < row.length
+                        ? photo.transformation
+                          ? "FITX client transformation"
+                          : "Inside the FITX studio"
+                        : ""
+                    }
                     aria-hidden={i < row.length ? undefined : true}
                     loading="lazy"
                     className={`studio-photo ${photo.transformation ? "is-transformation" : ""}`}
@@ -308,7 +293,17 @@ export function Chapters({ content }: { content: FilmContent }) {
               </a>
             ) : null}
           </div>
-          <p className="film-mono mt-7 max-w-[26rem] text-[11px] leading-relaxed text-white/55">
+          <nav
+            aria-label="Pages"
+            className="film-mono mt-5 flex max-w-2xl flex-wrap justify-center gap-x-4 gap-y-2 text-[10px] uppercase tracking-[0.14em] text-white/55"
+          >
+            {content.nav.map((n) => (
+              <Link key={n.href} href={n.href} className="transition hover:text-accent">
+                {n.label}
+              </Link>
+            ))}
+          </nav>
+          <p className="film-mono mt-5 max-w-[26rem] text-[11px] leading-relaxed text-white/55">
             Designed &amp; developed by{" "}
             <a href="https://rafey.me" target="_blank" rel="noopener" className="text-white/85 underline-offset-4 hover:text-accent hover:underline">
               Xast Solutions

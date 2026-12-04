@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { MenuLocation } from "@/generated/prisma/enums";
 
+import { defaultContent } from "@/components/experience/content";
 import { landingPages } from "@/lib/fitx/landing";
 import { getMenuLinks, getSiteSettings } from "@/lib/site/settings";
 
@@ -74,12 +75,7 @@ export async function SiteFooter() {
   ].filter(([, value]) => value) as Array<[string, string]>;
 
   const footerLinks = links.map((link) => ({ ...link }));
-  for (const extra of [
-    { label: "About", href: "/who-we-are" },
-    { label: "Client reviews", href: "/success-stories" },
-    { label: "Transformations", href: "/transformations" },
-    { label: "Blog", href: "/blog" },
-  ]) {
+  for (const extra of defaultContent.nav) {
     const existing = footerLinks.find((link) => link.href === extra.href);
     if (existing) existing.label = extra.label;
     else {

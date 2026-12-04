@@ -5,15 +5,25 @@ import {
   defaultContent,
   rosterPhoto,
   fallbackServiceImages,
-  galleryImages,
+  studioPhotos,
   FILM_COACHES,
   teamCoach,
   type FilmContent,
 } from "@/components/experience/content";
 import { prisma } from "@/lib/db";
 import { teamMember } from "@/lib/fitx/knowledge";
+import { pickGoogleReviews } from "@/lib/fitx/reviews";
 import { mediaUrl } from "@/lib/media-url";
 import { getSiteSettings } from "@/lib/site/settings";
+
+function shuffled<T>(items: readonly T[]): T[] {
+  const next = [...items];
+  for (let i = next.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [next[i], next[j]] = [next[j], next[i]];
+  }
+  return next;
+}
 
 /**
  * Content for the 3D home film. Published CMS rows win; anything the owner has
@@ -67,6 +77,7 @@ export async function getFilmContent(): Promise<FilmContent> {
           image: rosterPhoto(t.slug) ?? (t.photo ? mediaUrl(t.photo) : coachPhoto(t.slug, i)),
         })).concat(trainers.length < FILM_COACHES ? [teamCoach] : []).slice(0, FILM_COACHES)
       : defaultContent.coaches,
-    gallery: galleryImages,
+    studio: shuffled(studioPhotos),
+    reviews: pickGoogleReviews(),
   };
 }

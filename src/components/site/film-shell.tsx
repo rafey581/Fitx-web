@@ -179,7 +179,17 @@ export function FilmShell({
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/images/fitx/3d/logo-horizontal.png" alt="FITX" width={417} height={160} className="h-8 w-auto sm:h-9" />
         </Link>
-        <p className="film-mono hidden text-[11px] text-white/60 capitalize md:block">
+        <nav aria-label="Pages" className="film-mono hidden items-center gap-4 text-[10px] uppercase tracking-[0.16em] text-white/55 lg:flex">
+          {links
+            .filter((link) => link.href !== "/contact")
+            .slice(0, 8)
+            .map((link) => (
+              <Link key={link.href} href={link.href} className="whitespace-nowrap transition hover:text-accent">
+                {link.label}
+              </Link>
+            ))}
+        </nav>
+        <p className="film-mono hidden text-[11px] text-white/60 capitalize md:block lg:hidden">
           <span className="text-accent">/</span> {current}
         </p>
         <div className="flex items-center gap-2">
